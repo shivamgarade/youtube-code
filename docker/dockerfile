@@ -1,0 +1,20 @@
+FROM node:18
+# linux os + nodejs
+
+WORKDIR /app
+# which folder we want to save our server code in
+
+COPY package*.json ./
+# * means both the file will copy to /app directory
+
+RUN npm install
+# command for installing packages
+
+COPY server.js ./
+# finally server.js file also will copy to app directory
+
+EXPOSE 3000
+# port of application (expose so in future we can communicate with it using this port)
+
+CMD [ "node","server.js" ]
+# while running image commands needed
